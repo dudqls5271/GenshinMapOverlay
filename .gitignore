@@ -1,0 +1,25 @@
+# Local builds, diagnostics, and captured screens
+/outputs/
+/work/
+/dist/
+/captures/
+/app/captures/
+node_modules/
+*.exe
+*.pdb
+*.log
+*.zip
+*.bin
+/app/lucide.js
+/app/tests/fixtures/*.png
+**/map-tiles/
+**/Partitions/
+**/settings.json
+**/*-status.json
+**/smoke-result.json
+**/qa-*
+.env*
+.npmrc
+.vscode/
+.idea/
+Thumbs.db

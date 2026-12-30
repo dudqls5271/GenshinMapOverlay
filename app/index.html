@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:"><title>원신 지도 오버레이</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <link rel="stylesheet" href="tracking.css">
+  <header>
+    <div class="title"><i data-lucide="map"></i><strong>원신 지도</strong><span class="badge">TEST</span></div>
+    <button data-action="menu" title="설정 메뉴" aria-label="설정 메뉴" aria-haspopup="menu"><i data-lucide="settings"></i></button>
+    <div class="tools">
+      <label class="check"><input id="tracking" type="checkbox" checked>위치 추적</label>
+      <select id="display" aria-label="게임 화면"></select>
+      <button id="locate" data-action="locate" title="내 위치로 이동" aria-label="내 위치로 이동"><i data-lucide="locate-fixed"></i></button>
+      <label class="opacity" title="내 위치 표시 크기"><span>내 위치 크기</span><input id="positionScale" type="range" min="40" max="120" step="5" value="75" aria-label="내 위치 표시 크기"><output id="positionScaleValue">75%</output></label>
+      <button data-action="reseed" title="지금 보고 있는 지역에서 위치 다시 찾기" aria-label="이 지역에서 위치 다시 찾기"><i data-lucide="radar"></i></button>
+      <span id="trackingStatus" role="status">위치 추적 준비 중</span>
+      <span class="divider"></span>
+      <button data-action="reload" title="지도 새로고침" aria-label="지도 새로고침"><i data-lucide="rotate-cw"></i></button>
+      <button data-action="fit" title="게임 창에 맞추기" aria-label="게임 창에 맞추기"><i data-lucide="scan"></i></button>
+      <button id="pass" data-action="pass" title="원신 / 맵스 조작 전환 · F10 · LT+RT 길게" aria-label="원신 / 맵스 조작 전환"><i data-lucide="gamepad-2"></i></button>
+      <span class="divider"></span>
+      <label class="opacity" title="지도 불투명도"><i data-lucide="layers"></i><span>지도</span><input id="terrainOpacity" type="range" min="0" max="100" value="100" aria-label="지도 불투명도"><output id="terrainOpacityValue">100%</output></label>
+      <label class="opacity" title="아이콘 불투명도"><i data-lucide="map-pin"></i><span>아이콘</span><input id="pinOpacity" type="range" min="0" max="100" value="100" aria-label="아이콘 불투명도"><output id="pinOpacityValue">100%</output></label>
+      <button data-action="screenshot" title="오버레이 포함 화면 캡처 · F7" aria-label="화면 캡처"><i data-lucide="camera"></i></button>
+      <button data-action="hide" title="숨기기 · F8" aria-label="숨기기"><i data-lucide="minus"></i></button>
+      <button data-action="hide" title="닫기 · 백그라운드 유지" aria-label="닫기 · 백그라운드 유지"><i data-lucide="x"></i></button>
+    </div>
+  </header>
+  <section class="controls">
+    <span id="game" class="status">게임 확인 중</span>
+    <span id="inputMode" class="status">원신 조작</span>
+    <label class="check"><input id="autoMap" type="checkbox" checked>지도 화면 감지</label>
+    <label class="check"><input id="minimapChests" type="checkbox" checked>미니맵 상자</label>
+    <button class="nearby-loot" data-action="nearbyLoot" title="근처 상자 완료 · F6"><i data-lucide="archive"></i><span>근처 상자 완료</span></button>
+    <label class="check"><input id="viewportSync" type="checkbox" checked>영역·배율 동기화</label>
+    <label class="check"><input id="padNavigation" type="checkbox" checked>패드 조작</label>
+    <button id="pin" data-action="pin" title="이동 중에도 지도 유지" aria-label="지도 유지" aria-pressed="false"><i data-lucide="pin"></i></button>
+    <span class="pad"><i data-lucide="gamepad-2" id="padIcon"></i></span>
+    <span class="divider"></span>
+    <button id="select" data-action="select" title="선택한 핀을 완료 대상으로 지정" aria-label="완료 대상 지정"><i data-lucide="crosshair"></i></button>
+    <span id="target">대상 없음</span>
+    <button id="complete" data-action="complete" title="대상 완료 · F9" aria-label="대상 완료" disabled><i data-lucide="check"></i></button>
+    <button id="undo" data-action="undo" title="마지막 완료 되돌리기" aria-label="마지막 완료 되돌리기" disabled><i data-lucide="undo-2"></i></button>
+    <span id="message" role="status">지도를 불러오는 중</span>
+  </section>
+  <script src="lucide.js"></script><script src="overlay-cursor.js"></script><script src="renderer.js"></script>
+</body></html>
